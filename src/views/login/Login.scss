@@ -1,0 +1,308 @@
+/* ==========================================================
+   🔮 LOGIN PAGE — Glassmorphism + Plasma Background
+   ========================================================== */
+
+
+   /* Evita rolagem desnecessária */
+html,
+body {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: auto; /* ✅ permite o pull-to-refresh */
+}
+
+/* Mantém o card centralizado e sem scroll */
+.login-wrapper {
+  position: relative; /* ✅ troca fixed por relative */
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto; /* ✅ permite rolar a página */
+  -webkit-overflow-scrolling: touch; /* ✅ ativa scroll suave no iOS */
+}
+
+/* Corrige possíveis efeitos de framer motion */
+.login-content {
+  width: 100%;
+  height: 100%;
+  overflow: hidden !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 🔮 Plasma container */
+.plasma-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 🔹 Wrapper principal */
+.login-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 🔸 Overlay translúcido sobre o plasma */
+.login-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 10, 24, 0.4);
+  backdrop-filter: blur(40px);
+  z-index: 1;
+}
+
+/* 🔸 Conteúdo acima do overlay */
+.login-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* 💎 Card principal (efeito vidro) */
+.glass-card {
+  background: rgba(30, 41, 59, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  backdrop-filter: blur(25px);
+  color: #fff;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
+  padding: 3rem 2rem !important;
+  min-height: 540px;
+  overflow: hidden; /* mantém o blur interno, mas não corta o card */
+  isolation: isolate; /* evita bleed do blur nos limites */
+}
+
+/* ✨ Logo */
+.login-logo {
+  height: 60px;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.25));
+}
+
+/* ➖ Divider estilizado */
+.divider {
+  position: relative;
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 40%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+
+  &::before {
+    left: 0;
+  }
+
+  &::after {
+    right: 0;
+  }
+}
+
+/* 💡 Spotlight dentro do card */
+.spotlight-wrapper {
+  position: relative;
+  border-radius: 16px;
+  overflow: visible; /* ⬅️ deixa o card “respirar” */
+  padding-bottom: 1px; /* corrige artefato de recorte da borda */
+}
+
+.spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: background 0.15s ease-out;
+  z-index: 1;
+  border-radius: 16px;
+}
+
+/* 🌫️ Inputs estilo vidro premium */
+.input-glass {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px !important;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  overflow: hidden;
+
+  &:focus-within {
+    border-color: rgba(123, 63, 240, 0.6);
+    box-shadow: 0 0 10px rgba(123, 63, 240, 0.3);
+  }
+
+  input {
+    background: transparent !important;
+    color: #fff;
+    border: none;
+    font-size: 0.95rem;
+    height: 45px;
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: none;
+    }
+  }
+}
+
+/* 🧠 Ícones dos inputs */
+.input-icon-glass {
+  background: transparent !important;
+  border: none !important;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1rem;
+  transition: 0.3s ease;
+}
+
+/* 👁️ Botão de mostrar/ocultar senha */
+.toggle-password {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.8);
+  transition: 0.25s ease;
+
+  &:hover {
+    color: #7b3ff0;
+    transform: scale(1.1);
+  }
+}
+
+
+/* 🔘 Botão principal */
+button.btn-info {
+  background-color: var(--cui-info);
+  border: none;
+  border-radius: 8px;
+  transition: 0.3s ease;
+
+  &:hover {
+    background-color: rgba(var(--cui-info-rgb, 123, 63, 240), 0.8);
+  }
+}
+
+/* 🔗 Links */
+a {
+  color: #93c5fd;
+  text-decoration: none;
+  transition: 0.2s ease;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 1.2s ease forwards;
+}
+
+input,
+textarea,
+select {
+  font-size: 16px !important;
+}
+
+*:focus {
+  transform: none !important;
+}
+
+.neon-text {
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.glass-btn {
+  transition: all 0.3s ease;
+  color: #fff;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    transform: translateY(-2px);
+  }
+}
+
+.success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: scaleIn 0.5s ease forwards;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 576px) {
+  .glass-card {
+    padding: 2rem 1.5rem !important;
+    min-height: auto;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+.btn-back {
+  background: transparent;
+  color: #bbb;
+  font-weight: 500;
+  font-size: 0.85rem;
+  border: none;
+  padding: 0.4rem 0.9rem;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+.code-inputs.shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.input-glass.shake {
+  animation: shake 0.4s ease;
+  border: 1px solid #ff4d4d !important;
+  box-shadow: 0 0 8px rgba(255, 77, 77, 0.4);
+}

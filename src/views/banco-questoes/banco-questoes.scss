@@ -1,0 +1,117 @@
+.question-card {
+  transition: all 0.3s ease;
+  border: 1px solid var(--cui-border-color);
+
+  &:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+  }
+}
+
+.question-number {
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+}
+
+.question-text {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--cui-body-color);
+  font-weight: 500;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--cui-tertiary-bg);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: var(--cui-secondary-bg);
+    border-color: var(--cui-border-color);
+  }
+
+  &.correct-option {
+    background: rgba(var(--cui-success-rgb), 0.1);
+    border-color: var(--cui-success);
+  }
+}
+
+.option-letter {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cui-primary);
+  color: white;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.option-item.correct-option .option-letter {
+  background: var(--cui-success);
+}
+
+.option-text {
+  flex: 1;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.correct-badge {
+  flex-shrink: 0;
+  color: var(--cui-success);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.explanation-box {
+  background: var(--cui-info-bg-subtle);
+  border-left: 4px solid var(--cui-info);
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+
+  h6 {
+    color: var(--cui-info);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  p {
+    color: var(--cui-body-color);
+    line-height: 1.6;
+  }
+}
+
+.bg-primary-gradient {
+  background: linear-gradient(135deg, var(--cui-primary), var(--cui-info));
+}
+
+@media (max-width: 768px) {
+  .question-text {
+    font-size: 1rem;
+  }
+
+  .option-letter {
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.95rem;
+  }
+
+  .option-text {
+    font-size: 0.95rem;
+  }
+}
